@@ -5,663 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Facebook Clone - Muslim Community</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
-        }
-        
-        body {
-            background-color: #f0f2f5;
-            color: #050505;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        /* Top Navigation Bar */
-        .top-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 56px;
-            background-color: #ffffff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 16px;
-            box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-        }
-        
-        .logo-section {
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo {
-            color: #1877f2;
-            font-size: 40px;
-            margin-right: 10px;
-        }
-        
-        .search-bar {
-            display: flex;
-            align-items: center;
-            background-color: #f0f2f5;
-            padding: 8px 12px;
-            border-radius: 50px;
-            width: 240px;
-        }
-        
-        .search-bar i {
-            color: #65676b;
-            margin-right: 8px;
-        }
-        
-        .search-bar input {
-            border: none;
-            background: transparent;
-            outline: none;
-            font-size: 15px;
-            width: 100%;
-        }
-        
-        .nav-center {
-            display: flex;
-            align-items: center;
-            height: 100%;
-        }
-        
-        .nav-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 56px;
-            width: 111px;
-            border-bottom: 3px solid transparent;
-            color: #65676b;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        
-        .nav-icon:hover {
-            background-color: #f0f2f5;
-            border-radius: 8px;
-        }
-        
-        .nav-icon.active {
-            color: #1877f2;
-            border-bottom-color: #1877f2;
-        }
-        
-        .nav-icon i {
-            font-size: 24px;
-        }
-        
-        .nav-right {
-            display: flex;
-            align-items: center;
-        }
-        
-        .profile-icon {
-            display: flex;
-            align-items: center;
-            margin-right: 10px;
-            padding: 5px;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-        
-        .profile-icon:hover {
-            background-color: #f0f2f5;
-        }
-        
-        .profile-pic {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 8px;
-        }
-        
-        .right-icon {
-            width: 40px;
-            height: 40px;
-            background-color: #e4e6eb;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-left: 8px;
-            cursor: pointer;
-        }
-        
-        .right-icon:hover {
-            background-color: #d8dadf;
-        }
-        
-        /* Sidebar */
-        .sidebar {
-            position: fixed;
-            top: 56px;
-            left: 0;
-            bottom: 0;
-            width: 360px;
-            background-color: #ffffff;
-            padding: 20px 8px 20px 16px;
-            overflow-y: auto;
-            z-index: 100;
-        }
-        
-        .sidebar-item {
-            display: flex;
-            align-items: center;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-bottom: 4px;
-        }
-        
-        .sidebar-item:hover {
-            background-color: #f0f2f5;
-        }
-        
-        .sidebar-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background-color: #e4e6eb;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 12px;
-            color: #1877f2;
-        }
-        
-        .sidebar-icon img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-        
-        .sidebar-text {
-            font-size: 15px;
-            font-weight: 500;
-        }
-        
-        .divider {
-            height: 1px;
-            background-color: #ced0d4;
-            margin: 16px 0;
-        }
-        
-        .sidebar-title {
-            color: #65676b;
-            font-size: 17px;
-            font-weight: 600;
-            margin: 20px 0 12px 8px;
-        }
-        
-        /* Main Content */
-        .main-content {
-            margin-left: 360px;
-            margin-top: 56px;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            flex: 1;
-        }
-        
-        .feed-container {
-            width: 680px;
-        }
-        
-        .create-post {
-            background-color: #ffffff;
-            padding: 16px;
-            border-radius: 8px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-        }
-        
-        .post-input {
-            display: flex;
-            align-items: center;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #ced0d4;
-        }
-        
-        .user-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 10px;
-        }
-        
-        .post-input-text {
-            flex: 1;
-            padding: 10px 16px;
-            background-color: #f0f2f5;
-            border: none;
-            border-radius: 20px;
-            font-size: 17px;
-            cursor: pointer;
-        }
-        
-        .post-input-text:hover {
-            background-color: #e4e6e9;
-        }
-        
-        .post-actions {
-            display: flex;
-            justify-content: space-between;
-            padding-top: 10px;
-        }
-        
-        .post-action {
-            display: flex;
-            align-items: center;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-            flex: 1;
-            justify-content: center;
-        }
-        
-        .post-action:hover {
-            background-color: #f0f2f5;
-        }
-        
-        .post-action i {
-            margin-right: 8px;
-            font-size: 24px;
-        }
-        
-        .live-video {
-            color: #f5535d;
-        }
-        
-        .photo-video {
-            color: #45bd62;
-        }
-        
-        .feeling {
-            color: #f7b928;
-        }
-        
-        .story-section {
-            display: flex;
-            margin-bottom: 20px;
-            gap: 10px;
-        }
-        
-        .story {
-            flex: 1;
-            height: 200px;
-            border-radius: 10px;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-        }
-        
-        .story-bg {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s;
-        }
-        
-        .story:hover .story-bg {
-            transform: scale(1.05);
-        }
-        
-        .story-profile {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 4px solid #1877f2;
-            object-fit: cover;
-        }
-        
-        .story-add {
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #1877f2;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 20px;
-            border: 4px solid white;
-        }
-        
-        .story-text {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            color: white;
-            font-weight: 600;
-            font-size: 14px;
-        }
-        
-        .feed-post {
-            background-color: #ffffff;
-            border-radius: 8px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-            padding: 16px;
-        }
-        
-        .post-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        
-        .post-user-info {
-            margin-left: 10px;
-        }
-        
-        .post-user-name {
-            font-weight: 600;
-            font-size: 15px;
-        }
-        
-        .post-time {
-            color: #65676b;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .post-time i {
-            margin-left: 4px;
-            font-size: 12px;
-        }
-        
-        .post-content {
-            margin-bottom: 12px;
-        }
-        
-        .post-image {
-            width: 100%;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-        
-        .post-stats {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #ced0d4;
-            color: #65676b;
-            font-size: 15px;
-        }
-        
-        .post-actions-bar {
-            display: flex;
-            justify-content: space-between;
-            padding-top: 4px;
-        }
-        
-        .post-action-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            border-radius: 4px;
-            cursor: pointer;
-            flex: 1;
-            color: #65676b;
-            font-weight: 600;
-        }
-        
-        .post-action-btn:hover {
-            background-color: #f0f2f5;
-        }
-        
-        .post-action-btn i {
-            margin-right: 8px;
-            font-size: 18px;
-        }
-        
-        /* Right Sidebar */
-        .right-sidebar {
-            position: fixed;
-            top: 56px;
-            right: 0;
-            bottom: 0;
-            width: 360px;
-            padding: 20px 16px 20px 8px;
-            overflow-y: auto;
-        }
-        
-        .contacts-section {
-            background-color: #ffffff;
-            border-radius: 8px;
-            padding: 16px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-        }
-        
-        .contacts-title {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-        
-        .contacts-title h3 {
-            font-size: 17px;
-            color: #65676b;
-        }
-        
-        .contacts-icons i {
-            color: #65676b;
-            margin-left: 12px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            padding: 8px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        
-        .contact-item:hover {
-            background-color: #f0f2f5;
-        }
-        
-        .contact-status {
-            position: relative;
-            margin-right: 12px;
-        }
-        
-        .online-indicator {
-            position: absolute;
-            bottom: 2px;
-            right: 2px;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #31a24c;
-            border: 2px solid #ffffff;
-        }
-        
-        /* Footer */
-        .footer {
-            background-color: #ffffff;
-            padding: 20px 16px;
-            border-top: 1px solid #dddfe2;
-            margin-left: 360px;
-            margin-top: auto;
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .footer-languages {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #dddfe2;
-            margin-bottom: 16px;
-        }
-        
-        .language-item {
-            color: #8a8d91;
-            font-size: 14px;
-            cursor: pointer;
-            padding: 2px 6px;
-            border-radius: 2px;
-        }
-        
-        .language-item:hover {
-            text-decoration: underline;
-        }
-        
-        .language-item.active {
-            color: #65676b;
-            font-weight: 600;
-        }
-        
-        .language-item.add-language {
-            background-color: #f0f2f5;
-            padding: 2px 8px;
-            border-radius: 12px;
-        }
-        
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-        
-        .footer-link {
-            color: #8a8d91;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        
-        .footer-link:hover {
-            text-decoration: underline;
-        }
-        
-        .footer-meta {
-            color: #8a8d91;
-            font-size: 13px;
-            margin-top: 8px;
-        }
-        
-        /* Responsive */
-        @media (max-width: 1300px) {
-            .right-sidebar {
-                display: none;
-            }
-            
-            .main-content {
-                margin-right: 20px;
-            }
-            
-            .footer {
-                margin-left: 360px;
-                margin-right: 20px;
-            }
-        }
-        
-        @media (max-width: 1100px) {
-            .sidebar {
-                width: 280px;
-            }
-            
-            .main-content {
-                margin-left: 280px;
-            }
-            
-            .footer {
-                margin-left: 280px;
-            }
-        }
-        
-        @media (max-width: 900px) {
-            .sidebar {
-                display: none;
-            }
-            
-            .main-content {
-                margin-left: 0;
-            }
-            
-            .nav-center {
-                display: none;
-            }
-            
-            .search-bar {
-                width: 40px;
-                justify-content: center;
-                padding: 8px;
-            }
-            
-            .search-bar input {
-                display: none;
-            }
-            
-            .footer {
-                margin-left: 0;
-                margin-right: 0;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .footer-languages, .footer-links {
-                justify-content: center;
-            }
-            
-            .footer-meta {
-                text-align: center;
-            }
-        }
-        
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-        
-        ::-webkit-scrollbar-thumb {
-            background: #bcc0c4;
-            border-radius: 10px;
-        }
-        
-        ::-webkit-scrollbar-thumb:hover {
-            background: #a6a9ad;
-        }
-    </style>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
     <!-- Top Navigation Bar -->
@@ -962,4 +306,152 @@
                 <div class="post-content">
                     Reciting Surah Al-Kahf today brought so much peace to my heart. The stories of the people of the cave remind us of Allah's protection for those who have faith. May Allah make us among those who regularly recite this blessed Surah every Friday.
                 </div>
-                <img src="https://images.unsplash.com/photo-1548013146
+                <img src="https://images.unsplash.com/photo-1622737133809-d95047b9e673?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWVjY2F8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=1074&q=80" alt="Post" class="post-image">
+                <div class="post-stats">
+                    <div class="post-likes">
+                        <i class="fas fa-thumbs-up" style="color: #1877f2;"></i>
+                        <span>312</span>
+                    </div>
+                    <div class="post-comments-shares">
+                        <span>67 comments • 24 shares</span>
+                    </div>
+                </div>
+                <div class="post-actions-bar">
+                    <div class="post-action-btn">
+                        <i class="far fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="fas fa-share"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Sidebar -->
+    <div class="right-sidebar">
+        <div class="contacts-section">
+            <div class="contacts-title">
+                <h3>Contacts</h3>
+                <div class="contacts-icons">
+                    <i class="fas fa-video"></i>
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-status">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fG11c2xpbSUyMG1hbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Contact" class="user-avatar">
+                    <div class="online-indicator"></div>
+                </div>
+                <div class="contact-name">Ibrahim Hassan</div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-status">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bXVzbGltJTIwbWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Contact" class="user-avatar">
+                    <div class="online-indicator"></div>
+                </div>
+                <div class="contact-name">Abdullah Rahman</div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-status">
+                    <img src="https://images.unsplash.com/photo-1581803118522-7b72a50f7e9f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bXVzbGltJTIwbWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Contact" class="user-avatar">
+                    <div class="online-indicator"></div>
+                </div>
+                <div class="contact-name">Musa Abdullah</div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-status">
+                    <img src="https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8bXVzbGltJTIwbWFufGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Contact" class="user-avatar">
+                </div>
+                <div class="contact-name">Hamza Yusuf</div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-status">
+                    <img src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fG11c2xpbSUyMG1hbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Contact" class="user-avatar">
+                    <div class="online-indicator"></div>
+                </div>
+                <div class="contact-name">Ali Mohammed</div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-status">
+                    <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fG11c2xpbSUyMG1hbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Contact" class="user-avatar">
+                </div>
+                <div class="contact-name">Khalid Farooq</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-languages">
+                <div class="language-item active">English (US)</div>
+                <div class="language-item">العربية</div>
+                <div class="language-item">اردو</div>
+                <div class="language-item">فارسی</div>
+                <div class="language-item">Türkçe</div>
+                <div class="language-item">Indonesia</div>
+                <div class="language-item">Melayu</div>
+                <div class="language-item">বাংলা</div>
+                <div class="language-item">Deutsch</div>
+                <div class="language-item">Español</div>
+                <div class="language-item">Français</div>
+                <div class="language-item add-language">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-link">Sign Up</div>
+                <div class="footer-link">Log In</div>
+                <div class="footer-link">Messenger</div>
+                <div class="footer-link">Facebook Lite</div>
+                <div class="footer-link">Video</div>
+                <div class="footer-link">Places</div>
+                <div class="footer-link">Games</div>
+                <div class="footer-link">Marketplace</div>
+                <div class="footer-link">Meta Pay</div>
+                <div class="footer-link">Meta Store</div>
+                <div class="footer-link">Meta Quest</div>
+                <div class="footer-link">Imagine with Meta AI</div>
+                <div class="footer-link">Instagram</div>
+                <div class="footer-link">Threads</div>
+                <div class="footer-link">Fundraisers</div>
+                <div class="footer-link">Services</div>
+                <div class="footer-link">Voting Information Center</div>
+                <div class="footer-link">Privacy Policy</div>
+                <div class="footer-link">Privacy Center</div>
+                <div class="footer-link">Groups</div>
+                <div class="footer-link">About</div>
+                <div class="footer-link">Create Ad</div>
+                <div class="footer-link">Create Page</div>
+                <div class="footer-link">Developers</div>
+                <div class="footer-link">Careers</div>
+                <div class="footer-link">Cookies</div>
+                <div class="footer-link">Ad choices</div>
+                <div class="footer-link">Terms</div>
+                <div class="footer-link">Help</div>
+                <div class="footer-link">Contact Uploading & Non-Users</div>
+            </div>
+            
+            <div class="footer-meta">
+                Meta © 2023
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+                
